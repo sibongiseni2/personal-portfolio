@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sibongiseni's Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        /* Custom CSS */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        section {
+            scroll-margin-top: 80px;
+        }
+        
+        /* Custom colors */
+        .bg-custom-primary { background-color: #3B82F6; }
+        .bg-custom-secondary { background-color: #10B981; }
+        .text-custom-primary { color: #3B82F6; }
+        .text-custom-secondary { color: #10B981; }
+        .border-custom-primary { border-color: #3B82F6; }
+        
+        /* Animations */
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .skill-badge {
+            background-color: #F3F4F6;
+            color: #4B5563;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        
+        .skill-badge:hover {
+            background-color: #3B82F6;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .project-card, .experience-card, .reference-card {
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover, .reference-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .experience-card:hover {
+            border-left-color: #3B82F6;
+            transform: translateX(4px);
+        }
+        
+        /* Navbar styles */
+        .navbar {
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .navbar.scrolled {
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .nav-link {
+            position: relative;
+            color: #1E293B;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #3B82F6;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(135deg, #3B82F6 0%, #10B981 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mobile-menu.open {
+            max-height: 500px;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #3B82F6;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563EB;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="navbar fixed w-full z-50 py-4 px-6 md:px-10 lg:px-20">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold" style="background: linear-gradient(135deg, #3B82F6 0%, #10B981 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Sibongiseni</a>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#contact" class="bg-custom-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition transform hover:-translate-y-1">
+                    Get In Touch
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-gray-800 focus:outline-none menu-button">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div class="mobile-menu md:hidden rounded-lg mt-2">
+            <div class="px-4 py-2 space-y-4">
+                <a href="#about" class="block px-4 py-3 text-gray-800 hover:bg-gray-100 rounded-lg font-medium transition">About</a>
+                <a href="#experience" class="block px-4 py-3 text-gray-800 hover:bg-gray-100 rounded-lg font-medium transition">Experience</a>
+                <a href="#projects" class="block px-4 py-3 text-gray-800 hover:bg-gray-100 rounded-lg font-medium transition">Projects</a>
+                <a href="#contact" class="block px-4 py-3 text-gray-800 hover:bg-gray-100 rounded-lg font-medium transition">Contact</a>
+                <a href="#contact" class="block px-4 py-3 bg-custom-primary text-white rounded-lg font-medium text-center hover:bg-blue-700 transition">
+                    Get In Touch
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="py-20 px-4 md:px-10 lg:px-20 bg-gradient-to-r from-[#3B82F6] to-[#10B981] text-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-1/2">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Hello, I'm Sibongiseni Cetywayo</h1>
+                    <p class="text-xl mb-6">A dedicated professional passionate about learning, growth, and making an impact</p>
+                    <div class="flex gap-4">
+                        <a href="#contact" class="bg-white text-custom-primary px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition">Contact Me</a>
+                        <a href="#projects" class="border-2 border-white text-white px-6 py-3 rounded-lg font-medium hover:bg-white hover:text-custom-primary transition">My Work</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-full bg-white/20 backdrop-blur-sm border-4 border-white/30 overflow-hidden">
+                        <div class="w-full h-full bg-gray-200 flex items-center justify-center">
+                           <img src="images/Sibongiseni Cetywayo.jpg" alt="Sibongiseni Cetywayo" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 md:px-10 lg:px-20 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-10 text-center">About Me</h2>
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <p class="text-lg mb-6">I'm a very dedicated and hardworking individual who takes pride in delivering quality results. I enjoy learning new skills, adapting to different environments, and working with others to achieve common goals.</p>
+                    <p class="text-lg mb-6">I approach challenges with a positive attitude and strong problem-solving abilities, always looking for opportunities to grow both personally and professionally.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="skill-badge">Problem Solving</span>
+                        <span class="skill-badge">Teamwork</span>
+                        <span class="skill-badge">Adaptability</span>
+                        <span class="skill-badge">Communication</span>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl shadow-sm">
+                    <h3 class="text-xl font-semibold mb-4">Education</h3>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-custom-primary pl-4">
+                            <h4 class="font-medium">New Eisleben High School</h4>
+                            <p class="text-gray-600">2018-2021</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-4 md:px-10 lg:px-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-10 text-center">Work Experience</h2>
+            <div class="space-y-8">
+                <!-- Year Beyond -->
+                <div class="bg-white p-6 rounded-xl shadow-sm experience-card" style="border-left: 4px solid transparent;">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                        <h3 class="text-xl font-semibold">Year Beyond (Youth organization)</h3>
+                        <span class="text-custom-primary font-medium">March 2023 – November 2023</span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Assisted teachers in planning and delivering lessons for primary school learners</li>
+                        <li>Monitored learner progress and provided one-on-one academic assistance</li>
+                        <li>Gained strong communication, teamwork, and classroom management skills</li>
+                    </ul>
+                </div>
+
+                <!-- New Venture Creation -->
+                <div class="bg-white p-6 rounded-xl shadow-sm experience-card" style="border-left: 4px solid transparent;">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                        <h3 class="text-xl font-semibold">New Venture Creation</h3>
+                        <span class="text-custom-primary font-medium">April 2024 - April 2025</span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Participated in entrepreneurship and business management training</li>
+                        <li>Developed business plans and market research reports</li>
+                        <li>Gained and improved problem solving, project management, and presentation skills</li>
+                    </ul>
+                </div>
+
+                <!-- ECD -->
+                <div class="bg-white p-6 rounded-xl shadow-sm experience-card" style="border-left: 4px solid transparent;">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                        <h3 class="text-xl font-semibold">Early Childhood Development (ECD)</h3>
+                        <span class="text-custom-primary font-medium">February 2025 - July 2025</span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Learned principles of Early Childhood Development and child-centered education</li>
+                        <li>Assisted in creating engaging and age-appropriate learning activities</li>
+                        <li>Gained knowledge of child development, creativity in teaching, and patience</li>
+                    </ul>
+                </div>
+
+                <!-- CAPACITI -->
+                <div class="bg-white p-6 rounded-xl shadow-sm experience-card" style="border-left: 4px solid transparent;">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                        <h3 class="text-xl font-semibold">CAPACITI – Data Analyst Associate</h3>
+                        <span class="text-custom-primary font-medium">July 2025 - Present</span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Engaging in Data analysis training and projects using tools like Excel and Power BI</li>
+                        <li>Strengthening technical, analytical thinking, and teamwork abilities</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 md:px-10 lg:px-20 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-10 text-center">Projects & Achievements</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card bg-gray-50 rounded-xl overflow-hidden shadow-sm">
+                    <div class="h-48 bg-gradient-to-r from-[#3B82F6] to-blue-600 overflow-hidden flex items-center justify-center">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="7.5 4.21 12 6.81 16.5 4.21"></polyline>
+                            <polyline points="7.5 19.79 7.5 14.6 3 12"></polyline>
+                            <polyline points="21 12 16.5 14.6 16.5 19.79"></polyline>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Data Analysis Dashboard</h3>
+                        <p class="text-gray-600 mb-4">Created an interactive dashboard using Power BI to visualize business metrics and provide insights for decision-making.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-[#3B82F6]/10 text-custom-primary px-3 py-1 rounded-full text-sm">Power BI</span>
+                            <span class="bg-[#3B82F6]/10 text-custom-primary px-3 py-1 rounded-full text-sm">Excel</span>
+                            <span class="bg-[#3B82F6]/10 text-custom-primary px-3 py-1 rounded-full text-sm">Data Visualization</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card bg-gray-50 rounded-xl overflow-hidden shadow-sm">
+                    <div class="h-48 bg-gradient-to-r from-[#10B981] to-green-500 overflow-hidden flex items-center justify-center">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Educational Program</h3>
+                        <p class="text-gray-600 mb-4">Developed and implemented a youth development curriculum for Year Beyond, focusing on academic support and life skills.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-[#10B981]/10 text-custom-secondary px-3 py-1 rounded-full text-sm">Curriculum Design</span>
+                            <span class="bg-[#10B981]/10 text-custom-secondary px-3 py-1 rounded-full text-sm">Mentoring</span>
+                            <span class="bg-[#10B981]/10 text-custom-secondary px-3 py-1 rounded-full text-sm">Youth Development</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card bg-gray-50 rounded-xl overflow-hidden shadow-sm">
+                    <div class="h-48 bg-gradient-to-r from-purple-500 to-pink-500 overflow-hidden flex items-center justify-center">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Business Plan</h3>
+                        <p class="text-gray-600 mb-4">Created a comprehensive business plan for New Venture Creation program, including market analysis and financial projections.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-[#3B82F6]/10 text-custom-primary px-3 py-1 rounded-full text-sm">Market Research</span>
+                            <span class="bg-[#3B82F6]/10 text-custom-primary px-3 py-1 rounded-full text-sm">Financial Planning</span>
+                            <span class="bg-[#3B82F6]/10 text-custom-primary px-3 py-1 rounded-full text-sm">Business Strategy</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="mt-16 grid md:grid-cols-2 gap-6">
+                <div class="bg-gray-50 p-6 rounded-xl shadow-sm project-card">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-[#3B82F6]/10 flex items-center justify-center">
+                            <i data-feather="award" class="text-custom-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Coursera (online course)</h3>
+                    </div>
+                    <p class="text-gray-700">Completed professional development courses to enhance my skills and knowledge.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl shadow-sm project-card">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-[#10B981]/10 flex items-center justify-center">
+                            <i data-feather="book" class="text-custom-secondary"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Yes Programme (online course)</h3>
+                    </div>
+                    <p class="text-gray-700">Participated in youth empowerment and skills development program.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 md:px-10 lg:px-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-10 text-center">Get In Touch</h2>
+            
+            <div class="grid lg:grid-cols-3 gap-12">
+                <!-- Contact Information -->
+                <div class="lg:col-span-1">
+                    <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 p-4 rounded-lg bg-white hover:bg-[#3B82F6]/5 transition shadow-sm">
+                            <div class="w-12 h-12 rounded-full bg-[#3B82F6]/10 flex items-center justify-center flex-shrink-0">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg">Email</h4>
+                                <a href="mailto:sibongisenimbovane87@gmail.com" class="text-gray-600 hover:text-custom-primary transition">sibongisenimbovane87@gmail.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4 p-4 rounded-lg bg-white hover:bg-[#10B981]/5 transition shadow-sm">
+                            <div class="w-12 h-12 rounded-full bg-[#10B981]/10 flex items-center justify-center flex-shrink-0">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg">Phone</h4>
+                                <a href="tel:+27633507315" class="text-gray-600 hover:text-custom-primary transition">+27 633 507 315</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4 p-4 rounded-lg bg-white hover:bg-[#3B82F6]/5 transition shadow-sm">
+                            <div class="w-12 h-12 rounded-full bg-[#3B82F6]/10 flex items-center justify-center flex-shrink-0">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg">Location</h4>
+                                <p class="text-gray-600">Cape Town, South Africa</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                        <h3 class="text-2xl font-bold mb-6">Send Me a Message</h3>
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-gray-700 mb-2 font-medium">Full Name</label>
+                                    <input type="text" id="name" name="name" required 
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3B82F6] focus:border-transparent transition"
+                                           placeholder="Your full name">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-gray-700 mb-2 font-medium">Email Address</label>
+                                    <input type="email" id="email" name="email" required 
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3B82F6] focus:border-transparent transition"
+                                           placeholder="your.email@example.com">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-gray-700 mb-2 font-medium">Subject</label>
+                                <input type="text" id="subject" name="subject" 
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3B82F6] focus:border-transparent transition"
+                                       placeholder="What is this regarding?">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-gray-700 mb-2 font-medium">Message</label>
+                                <textarea id="message" name="message" rows="6" required 
+                                          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3B82F6] focus:border-transparent transition"
+                                          placeholder="Tell me about your project or inquiry..."></textarea>
+                            </div>
+                            <button type="submit" 
+                                    class="w-full bg-custom-primary text-white px-6 py-4 rounded-lg font-medium hover:bg-blue-700 transition transform hover:-translate-y-1 shadow-md">
+                                Send Message
+                            </button>
+                        </form>
+                        <div id="form-message" class="mt-4 hidden p-4 rounded-lg"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- References -->
+            <div class="mt-20">
+                <h2 class="text-3xl font-bold mb-10 text-center">References</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="reference-card bg-white p-6 rounded-xl shadow-sm text-center">
+                        <div class="w-16 h-16 rounded-full bg-[#3B82F6]/10 mx-auto mb-4 flex items-center justify-center">
+                            <i data-feather="user" class="text-custom-primary"></i>
+                        </div>
+                        <h3 class="font-semibold">Yusri Dien</h3>
+                        <p class="text-gray-600 mb-2">Practitioner</p>
+                        <p class="text-custom-primary">073 089 6260</p>
+                    </div>
+                    <div class="reference-card bg-white p-6 rounded-xl shadow-sm text-center">
+                        <div class="w-16 h-16 rounded-full bg-[#10B981]/10 mx-auto mb-4 flex items-center justify-center">
+                            <i data-feather="user" class="text-custom-secondary"></i>
+                        </div>
+                        <h3 class="font-semibold">Samantha Koti</h3>
+                        <p class="text-gray-600 mb-2">Mentor</p>
+                        <p class="text-custom-primary">073 841 1496</p>
+                    </div>
+                    <div class="reference-card bg-white p-6 rounded-xl shadow-sm text-center">
+                        <div class="w-16 h-16 rounded-full bg-[#3B82F6]/10 mx-auto mb-4 flex items-center justify-center">
+                            <i data-feather="user" class="text-custom-primary"></i>
+                        </div>
+                        <h3 class="font-semibold">Zanele Racaza</h3>
+                        <p class="text-gray-600 mb-2">Supervisor</p>
+                        <p class="text-custom-primary">078 497 9386</p>
+                    </div>
+                    <div class="reference-card bg-white p-6 rounded-xl shadow-sm text-center">
+                        <div class="w-16 h-16 rounded-full bg-[#10B981]/10 mx-auto mb-4 flex items-center justify-center">
+                            <i data-feather="user" class="text-custom-secondary"></i>
+                        </div>
+                        <h3 class="font-semibold">Brittany Saptoe</h3>
+                        <p class="text-gray-600 mb-2">Talent Develop Coach</p>
+                        <p class="text-custom-primary">081 559 2418</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%); color: white; padding: 3rem 1rem 2rem;">
+        <div class="max-w-6xl mx-auto flex flex-col items-center text-center">
+            <h3 class="text-2xl font-bold mb-2" style="background: linear-gradient(135deg, #3B82F6 0%, #10B981 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Sibongiseni Cetywayo</h3>
+            <p class="text-gray-300 mb-6 max-w-md">Data Analyst & Professional Developer passionate about creating impactful solutions through data and technology.</p>
+            
+            <div class="flex gap-8 mb-6 flex-wrap justify-center">
+                <a href="#about" class="text-gray-300 hover:text-white transition">About</a>
+                <a href="#experience" class="text-gray-300 hover:text-white transition">Experience</a>
+                <a href="#projects" class="text-gray-300 hover:text-white transition">Projects</a>
+                <a href="#contact" class="text-gray-300 hover:text-white transition">Contact</a>
+            </div>
+            
+            <div class="flex gap-4 mb-6">
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-[#0077B5] transition">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                        <rect x="2" y="9" width="4" height="12"></rect>
+                        <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-gray-800 transition">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                </a>
+                <a href="mailto:sibongisenimbovane87@gmail.com" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-[#EA4335] transition">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </a>
+            </div>
+            <p class="text-gray-400 text-sm">© 2024 Sibongiseni Cetywayo. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.querySelector('.menu-button');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('open');
+                });
+            }
+
+            // Change navbar style on scroll
+            const navbar = document.querySelector('.navbar');
+            
+            window.addEventListener('scroll', () => {
+                if (navbar && window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else if (navbar) {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Form submission handling
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const messageDiv = document.getElementById('form-message');
+                    
+                    // Show success message
+                    messageDiv.textContent = 'Thank you for your message! I will get back to you soon.';
+                    messageDiv.className = 'mt-4 p-4 rounded-lg bg-green-100 text-green-800 border border-green-200';
+                    messageDiv.classList.remove('hidden');
+                    
+                    // Reset form
+                    this.reset();
+                    
+                    // Hide message after 5 seconds
+                    setTimeout(() => {
+                        messageDiv.classList.add('hidden');
+                    }, 5000);
+                });
+            }
+
+            // Initialize feather icons
+            if(typeof feather !== 'undefined') {
+                feather.replace();
+            }
+
+            // Add animation class to sections when they come into view
+            const sections = document.querySelectorAll('section');
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in');
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Add hover effects
+            const projectCards = document.querySelectorAll('.project-card');
+            projectCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-8px)';
+                    card.style.boxShadow = '0 25px 50px -12px rgba(0, 0, 0, 0.25)';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                    card.style.boxShadow = '';
+                });
+            });
+
+            const experienceCards = document.querySelectorAll('.experience-card');
+            experienceCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.borderLeftColor = '#3B82F6';
+                    card.style.transform = 'translateX(4px)';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.borderLeftColor = 'transparent';
+                    card.style.transform = 'translateX(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
